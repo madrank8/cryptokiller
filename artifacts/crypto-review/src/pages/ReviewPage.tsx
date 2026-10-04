@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { CAPTURED_ADS_TITLE, capturedAdsSummary, lastRecordedUtc, weeklyCreativesSummary, WEEKLY_CREATIVES_NOTE } from "../lib/adEvidencePresentation";
 import { useParams, Link } from "wouter";
 import { useGetReview, useGetRelatedReviews, useGetReviewTranslation } from "@workspace/api-client-react";
@@ -481,6 +482,7 @@ function RecentAdsGrid({ ads }: { ads: RecentAd[] }) {
                 {ctaHref ? (
                   <a
                     href={ctaHref}
+                    onClick={() => trackEvent("ad_source_clicked", { evidence_id: ad.id })}
                     target="_blank"
                     rel={ad.ctaRel || "nofollow noopener"}
                     className="text-red-400 hover:text-red-300 font-semibold inline-flex items-center gap-1"
@@ -768,6 +770,7 @@ function ShareWidget({
   threatLabel?: string | null;
 }) {
   const [copied, setCopied] = useState<string | null>(null);
+  const [copyError, setCopyError] = useState<string | null>(null);
 
   const pageUrl = typeof window !== "undefined" ? window.location.href : "";
 
@@ -784,10 +787,16 @@ function ShareWidget({
 
   const embedCode = `<a href="${pageUrl}" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:#1e1b2e;border:1px solid #dc2626;border-radius:8px;color:#fca5a5;font-size:13px;text-decoration:none;font-family:system-ui"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>${platformName} — ${shareBadge}</a>`;
 
-  const copyToClipboard = (text: string, label: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(label);
-    setTimeout(() => setCopied(null), 2000);
+  const copyToClipboard = async (text: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopyError(null);
+      trackEvent("investigation_copy_succeeded", { format: label });
+      setCopied(label);
+      setTimeout(() => setCopied(null), 2000);
+    } catch {
+      setCopyError("Copy failed. Please try again or copy the page address manually.");
+    }
   };
 
   return (
@@ -796,6 +805,7 @@ function ShareWidget({
         <Share2 className="h-5 w-5 text-slate-400" />
         <span className="text-sm font-bold text-white">Share This Investigation</span>
       </div>
+      {copyError && <p role="alert" className="text-xs text-red-400 mb-3">{copyError}</p>}
       <div className="grid grid-cols-2 gap-2 mb-3">
         <button
           onClick={() => copyToClipboard(shareCopyText, "twitter")}

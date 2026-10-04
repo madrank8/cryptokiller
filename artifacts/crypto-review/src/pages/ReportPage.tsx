@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useSubmitReport } from "@workspace/api-client-react";
+import { trackEvent } from "@/lib/analytics";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import {
   Shield, AlertTriangle, Send, CheckCircle, FileText,
@@ -123,6 +124,7 @@ export default function ReportPage() {
 
     try {
       const result = await submitReport({ data: form });
+      trackEvent("scam_report_submitted", undefined);
       setReportId(result.reportId);
       setSubmitted(true);
     } catch {

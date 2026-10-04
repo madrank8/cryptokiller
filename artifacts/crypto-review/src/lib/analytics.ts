@@ -4,8 +4,29 @@
 // is public by design (it appears in page source on every GA-tagged site).
 const GA_MEASUREMENT_ID = "G-E529ZZ71JJ";
 
+type EventData = {
+  platform_search: { matched: boolean };
+  featured_investigation_clicked: { slug: string };
+  ad_source_clicked: { evidence_id: string };
+  investigation_copy_succeeded: { format: string };
+  scam_report_submitted: undefined;
+};
+
+// Replit injects its tracker when analytics is enabled in Publishing settings.
+// Keep this independent of the existing Google Analytics pageview integration.
+export function trackEvent<K extends keyof EventData>(name: K, data: EventData[K]): void {
+  if (typeof window === "undefined") return;
+  try {
+    const result = window.umami?.track(name, data);
+    if (result) void Promise.resolve(result).catch(() => {});
+  } catch {
+    // Analytics failures must never interrupt the user's action.
+  }
+}
+
 declare global {
   interface Window {
+    umami?: { track(name: string, data?: Record<string, string | number | boolean>): void | Promise<unknown> };
     dataLayer: unknown[];
     gtag: (...args: unknown[]) => void;
   }

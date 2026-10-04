@@ -1,5 +1,6 @@
 import { useState, useMemo, useRef, useEffect, type FormEvent, type KeyboardEvent } from "react";
 import { useListReviews } from "@workspace/api-client-react";
+import { trackEvent } from "@/lib/analytics";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { substituteStatTokensInReview } from "@/lib/statTokens";
 import type { ReviewSummary } from "@workspace/api-client-react";
@@ -132,6 +133,7 @@ function HeroSection({ reviews }: { reviews: ReviewSummary[] }) {
   }, []);
 
   function goToReview(slug: string) {
+    trackEvent("platform_search", { matched: reviews.some(r => r.slug === slug) });
     window.location.href = `/review/${slug}`;
   }
 
@@ -344,7 +346,7 @@ function FeaturedInvestigationCard({ slug, platformName, threatScore, adCreative
   const scoreText = isExtreme ? "text-white" : "text-slate-950";
 
   return (
-    <a href={`/review/${slug}`} className="group block">
+    <a href={`/review/${slug}`} className="group block" onClick={() => trackEvent("featured_investigation_clicked", { slug })}>
       <div className="relative bg-slate-900/70 border border-slate-800 hover:border-slate-600 rounded-2xl overflow-hidden transition-all duration-200 h-full">
         <div className={`h-0.5 w-full bg-gradient-to-r ${scoreGrad}`} />
 
