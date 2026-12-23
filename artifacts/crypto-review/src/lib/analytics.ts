@@ -16,6 +16,8 @@ type EventData = {
 // Keep this independent of the existing Google Analytics pageview integration.
 export function trackEvent<K extends keyof EventData>(name: K, data: EventData[K]): void {
   if (typeof window === "undefined") return;
+  // The same action goes to Google Analytics, where it can be counted as a result ("key event").
+  if (initialized) window.gtag("event", name, data ?? {});
   try {
     const result = window.umami?.track(name, data);
     if (result) void Promise.resolve(result).catch(() => {});
@@ -34,9 +36,19 @@ declare global {
 
 let initialized = false;
 
+// The alert pages (/alerts, a separate app on the same domain) ask visitors in the UK and Europe about visit counting.
+// Someone who said no there is not counted here either.
+function saidNo(): boolean {
+  try {
+    return window.localStorage.getItem("ck-analytics") === "no";
+  } catch {
+    return false;
+  }
+}
+
 // Production-only: dev previews and local runs must not pollute analytics.
 export function initAnalytics(): void {
-  if (initialized || !import.meta.env.PROD || typeof window === "undefined") {
+  if (initialized || !import.meta.env.PROD || typeof window === "undefined" || navigator.webdriver || saidNo()) {
     return;
   }
   initialized = true;
@@ -49,11 +61,13 @@ export function initAnalytics(): void {
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer.push(arguments);
   };
+  // Visits are counted, never used for advertising (see the privacy page).
+  window.gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
   window.gtag("js", new Date());
   // send_page_view: false — the SPA router fires page_view explicitly on every
   // route change (including the first), so the automatic initial hit would
   // double-count the landing page.
-  window.gtag("config", GA_MEASUREMENT_ID, { send_page_view: false });
+  window.gtag("config", GA_MEASUREMENT_ID, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
 
   const script = document.createElement("script");
   script.async = true;
