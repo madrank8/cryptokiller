@@ -6,6 +6,7 @@ import compression from "compression";
 import { NodeHtmlMarkdown } from "node-html-markdown";
 import { renderPage, type RenderResult } from "./prerender.js";
 import { getIndexNowOwnership } from "./indexnow.js";
+import { serveAlerts } from "./alerts.js";
 
 const nhm = new NodeHtmlMarkdown();
 
@@ -261,6 +262,10 @@ app.use((_req: Request, res: Response, next: NextFunction) => {
   );
   next();
 });
+
+// ─── /alerts: the scam-alert site, hosted separately ───
+// Before the redirects, static files and SSR below, so nothing here rewrites it.
+app.use("/alerts", serveAlerts);
 
 // ─── /.well-known/security.txt (RFC 9116) ───
 // express.static ignores dotfiles by default, so this is served explicitly.
