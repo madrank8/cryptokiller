@@ -35,6 +35,7 @@ import {
 } from "@/lib/platformStatTokens";
 import { stripMarkdownLinksDeep } from "@/lib/markdownLinks";
 import { useState, useMemo } from "react";
+import { ALERT_LINK_HEADING, alertLinkFor } from "@/lib/alertLinks";
 
 interface VisualMetaItem {
   url?: string;
@@ -361,6 +362,7 @@ export default function BlogPostPage() {
     skip: isLoading || !post,
   });
 
+  const alertLink = alertLinkFor(slug);
   const readingMinutes = post ? Math.max(1, Math.ceil(post.wordCount / 250)) : 0;
   const publishedDate = post?.publishedAt ? new Date(post.publishedAt) : null;
 
@@ -486,6 +488,14 @@ export default function BlogPostPage() {
                 />
               ) : null}
             </div>
+
+            {alertLink && (
+              <aside data-live-alerts aria-labelledby="live-alerts-heading" className="mt-10 bg-slate-900/50 border border-red-900/60 rounded-lg p-6">
+                <h2 id="live-alerts-heading" className="text-white font-semibold mb-2">{ALERT_LINK_HEADING}</h2>
+                {/* A plain link: /alerts is a separate site, so the page has to load in full. */}
+                <p className="text-slate-300 leading-relaxed">{alertLink.before}<a href={alertLink.href} className="text-red-400 hover:text-red-300 underline underline-offset-2">{alertLink.anchor}</a>{alertLink.after}</p>
+              </aside>
+            )}
 
             <div className="mt-12 border-t border-slate-800 pt-8">
               <AuthorBox {...(persona || {})} />

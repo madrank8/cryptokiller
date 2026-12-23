@@ -36,6 +36,7 @@ import {
 } from "../src/lib/writerPersonas.js";
 import { substituteStatTokens, substituteStatTokensInReview, type ReviewStats } from "../src/lib/statTokens.js";
 import { stripMarkdownLinks, stripMarkdownLinksDeep } from "../src/lib/markdownLinks.js";
+import { alertLinkHtml } from "../src/lib/alertLinks.js";
 import {
   organizationSameAs,
   organizationNode,
@@ -2581,6 +2582,7 @@ ${blogEditorialReviewer ? `<p><strong>Editorial review by</strong> <a href="/aut
 ${blogAiDisclosureHtml}
 ${summaryText ? `<p>${esc(truncate(summaryText, 500))}</p>` : ""}
 ${articleBodyHtml}
+${alertLinkHtml(slug)}
 ${faqHtml}
 ${sourcesHtml}
 ${preferredSourceHtml()}

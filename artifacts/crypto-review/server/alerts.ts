@@ -10,7 +10,7 @@ const SITE = process.env.ALERTS_ORIGIN ?? "https://scam-sentinel-iota.vercel.app
 const BLOCKED = new Set(["DE", "FR"]);
 // Handled by this server, or meaningless once the body has been unpacked.
 const SKIP = new Set(["connection", "keep-alive", "transfer-encoding", "content-encoding", "content-length", "set-cookie", "strict-transport-security", "location"]);
-const PASS = ["accept", "accept-language", "user-agent", "if-none-match", "rsc", "next-router-state-tree", "next-router-prefetch", "next-router-segment-prefetch", "next-url"];
+const PASS = ["accept", "accept-language", "user-agent", "if-none-match", "range", "if-range", "rsc", "next-router-state-tree", "next-router-prefetch", "next-router-segment-prefetch", "next-url"];
 
 function refuse(res: Response, status: number, text: string): void {
   res.status(status).set({ "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" }).type("text/plain").send(text);
@@ -33,6 +33,9 @@ export async function serveAlerts(req: Request, res: Response): Promise<void> {
   }
   res.status(up.status);
   up.headers.forEach((v, k) => { if (!SKIP.has(k)) res.setHeader(k, v); });
+  // Safari plays a video only when it gets parts of the file with their exact length. A compressed answer has been unpacked, so its length no longer holds.
+  const length = up.headers.get("content-length");
+  if (length && !up.headers.get("content-encoding")) res.setHeader("Content-Length", length);
   const to = up.headers.get("location");
   if (to) res.setHeader("Location", to.startsWith(SITE) ? to.slice(SITE.length) : to);
   // Pages depend on the visitor's country, so no shared cache may keep them. Hashed assets are the same everywhere.
