@@ -2,6 +2,7 @@ import { Shield, MessageCircle, Mail, MapPin, Clock } from "lucide-react";
 
 const footerLinks = [
   { label: "Investigations", href: "/investigations" },
+  { label: "New Scam Alerts", href: "/alerts/en" },
   { label: "Report a Scam", href: "/report" },
   { label: "Recovery Guide", href: "/recovery" },
   { label: "About", href: "/about" },

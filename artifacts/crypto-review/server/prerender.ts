@@ -304,7 +304,7 @@ function siteHeaderHtml(): string {
 }
 
 function siteFooterHtml(): string {
-  return `<footer role="contentinfo"><p>CryptoKiller is operated by DEX Algo Technologies Pte Ltd. (Singapore). <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:office@cryptokiller.org">Editorial corrections</a></p></footer>`;
+  return `<footer role="contentinfo"><p>CryptoKiller is operated by DEX Algo Technologies Pte Ltd. (Singapore). <a href="/alerts/en">New scam alerts</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:office@cryptokiller.org">Editorial corrections</a></p></footer>`;
 }
 
 // Google "Preferred Source" badge (https://developers.google.com/search/docs/appearance/preferred-sources).
