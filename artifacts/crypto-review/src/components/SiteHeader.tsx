@@ -21,7 +21,7 @@ export default function SiteHeader({ activeNav }: SiteHeaderProps) {
             Crypto<span className="text-red-500">Killer</span>
           </span>
         </a>
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-slate-300">
           <a
             href="/"
             className={activeNav === "home"
@@ -37,6 +37,10 @@ export default function SiteHeader({ activeNav }: SiteHeaderProps) {
               : "hover:text-white transition-colors"}
           >
             Investigations
+          </a>
+          {/* A plain link: /alerts is a separate app with the same header (scam-sentinel/web/components/frame.tsx). Change both together. */}
+          <a href="/alerts/en" className="hover:text-white transition-colors">
+            Scam Alerts
           </a>
           <a
             href="/report"
@@ -72,15 +76,17 @@ export default function SiteHeader({ activeNav }: SiteHeaderProps) {
           </a>
         </nav>
         <div className="flex items-center gap-3">
-          <Search className="hidden md:block h-4 w-4 text-slate-400 hover:text-white cursor-pointer" />
-          <Badge className="bg-red-600 hover:bg-red-700 text-white font-bold border-0 animate-pulse">
-            <AlertTriangle className="h-3 w-3 mr-1" />
-            SCAM ALERT
-          </Badge>
+          <Search className="hidden lg:block h-4 w-4 text-slate-400 hover:text-white cursor-pointer" />
+          <a href="/alerts/en" aria-label="Latest scam alerts" className="rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+            <Badge className="bg-red-600 hover:bg-red-700 text-white font-bold border-0 animate-pulse">
+              <AlertTriangle className="h-3 w-3 mr-1" />
+              SCAM ALERT
+            </Badge>
+          </a>
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden text-slate-300"
+            className="lg:hidden text-slate-300"
             aria-label="Open navigation menu"
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -90,9 +96,10 @@ export default function SiteHeader({ activeNav }: SiteHeaderProps) {
         </div>
       </div>
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-800 bg-slate-950 px-4 py-3 flex flex-col gap-3">
+        <div className="lg:hidden border-t border-slate-800 bg-slate-950 px-4 py-3 flex flex-col gap-3">
           <a href="/" className={activeNav === "home" ? "text-white text-sm py-1" : "text-slate-300 hover:text-white text-sm py-1"}>Home</a>
           <a href="/investigations" className={activeNav === "investigations" ? "text-white text-sm py-1" : "text-slate-300 hover:text-white text-sm py-1"}>Investigations</a>
+          <a href="/alerts/en" className="text-slate-300 hover:text-white text-sm py-1">Scam Alerts</a>
           <a href="/report" className={activeNav === "report" ? "text-white text-sm py-1" : "text-slate-300 hover:text-white text-sm py-1"}>Report a Scam</a>
           <a href="/about" className={activeNav === "about" ? "text-white text-sm py-1" : "text-slate-300 hover:text-white text-sm py-1"}>About</a>
           <a href="/recovery" className={activeNav === "recovery" ? "text-white text-sm py-1" : "text-slate-300 hover:text-white text-sm py-1"}>Recovery Guide</a>
