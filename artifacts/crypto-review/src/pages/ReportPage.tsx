@@ -507,7 +507,7 @@ export default function ReportPage() {
           <p className="text-slate-500 text-sm mb-2">Need immediate help?</p>
           <div className="flex flex-wrap justify-center gap-4 text-xs">
             <a href="https://www.ic3.gov" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline underline-offset-2">FBI IC3 (USA)</a>
-            <a href="https://www.actionfraud.police.uk" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline underline-offset-2">Action Fraud (UK)</a>
+            <a href="https://www.reportfraud.police.uk/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline underline-offset-2">Report Fraud (UK)</a>
             <a href="https://www.scamwatch.gov.au" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline underline-offset-2">ScamWatch (AU)</a>
             <a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline underline-offset-2">FTC (USA)</a>
           </div>

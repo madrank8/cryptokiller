@@ -286,10 +286,10 @@ export default function PrivacyPage() {
           <ul className="list-disc list-inside text-slate-300 space-y-1.5 mb-4 ml-2">
             <li>FBI Internet Crime Complaint Center (IC3) — ic3.gov</li>
             <li>Federal Trade Commission (FTC) — reportfraud.ftc.gov</li>
-            <li>Action Fraud (UK) — actionfraud.police.uk</li>
+            <li>Report Fraud (UK) — reportfraud.police.uk</li>
             <li>Financial Conduct Authority (FCA) — fca.org.uk</li>
             <li>Australian Securities and Investments Commission (ASIC) — moneysmart.gov.au</li>
-            <li>Cyprus Securities and Exchange Commission (CySEC) — cysec.org.cy</li>
+            <li>Cyprus Securities and Exchange Commission (CySEC) — cysec.gov.cy</li>
           </ul>
           <p className="text-slate-300 leading-relaxed mb-4">
             We are not responsible for the privacy practices or content of these third-party websites. We encourage you to review their respective privacy policies before providing any personal information.

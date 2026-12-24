@@ -2153,8 +2153,8 @@ function ReviewContent({ slug, locale }: { slug: string; locale?: string }) {
                     { label: "ASIC Moneysmart", url: "moneysmart.gov.au" },
                     { label: "FBI IC3", url: "ic3.gov" },
                     { label: "FTC Report Fraud", url: "reportfraud.ftc.gov" },
-                    { label: "Action Fraud UK", url: "actionfraud.police.uk" },
-                    { label: "CySEC Warning List", url: "cysec.org.cy" },
+                    { label: "Report Fraud UK", url: "reportfraud.police.uk" },
+                    { label: "CySEC Warning List", url: "cysec.gov.cy" },
                   ].map((s, i) => (
                     <div key={i} className="flex items-center gap-2 text-sm text-slate-400">
                       <ExternalLink className="h-3 w-3 text-slate-600 shrink-0" />

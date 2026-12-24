@@ -3092,7 +3092,7 @@ const STATIC_PAGES: Record<string, () => RenderResult> = {
         "Step-by-step recovery guide if you have lost crypto to a scam. Immediate actions, reporting authorities in every major jurisdiction, and how to avoid recovery scams.",
       h1: "Crypto Scam Recovery Guide",
       intro:
-        "If you have lost crypto to a scam, the next 48 hours matter. The steps below are what we have seen actually help victims: immediate containment, evidence preservation, legitimate reporting channels, and — critically — how to recognise and avoid recovery scams, which target scam victims specifically and have become as common as the original scams themselves. This guide is not legal advice, and the realistic outlook for recovering already-transferred crypto is often poor. But there are actions that meaningfully increase your odds and actions that meaningfully reduce them.",
+        "If you have lost crypto to a scam, act today. The steps below cover immediate containment, evidence preservation, legitimate reporting channels, and — critically — how to recognise and avoid recovery scams, which target scam victims specifically and have become as common as the original scams themselves. This guide is not legal advice, and the realistic outlook for recovering already-transferred crypto is often poor. But acting quickly improves your chances.",
       sections: [
         {
           heading: "Immediately: stop the bleeding",
@@ -3101,15 +3101,15 @@ const STATIC_PAGES: Record<string, () => RenderResult> = {
           ],
           list: [
             "Stop all payments to the platform. If the scammer is still asking for \"one more deposit to release your withdrawal\" or \"a tax payment to unlock the funds\", that is part of the scam — no legitimate withdrawal has ever required an additional deposit.",
-            "Contact your bank or card issuer if you funded the scam through a card or wire transfer. Request a chargeback if within the eligibility window (typically 120 days for cards, shorter for bank transfers). The sooner you report to your bank, the better your odds.",
+            "Call your bank or card issuer now, on the number on your card (in the UK, 159 reaches most banks). Say that a scammer tricked you, and ask to stop, recall or dispute the payment. In the UK, banks must refund most people who were tricked into a UK bank transfer, up to £85,000, if they claim within 13 months. In the US, a written credit card dispute must reach the issuer within 60 days after the first bill with the charge was sent.",
             "Secure your existing accounts — change passwords on email, exchange accounts, banking, and any wallet where you hold remaining crypto. Enable two-factor authentication everywhere that offers it. If the scam involved remote access to your device (common in \"investment manager\" scams), treat the device as compromised and scan it from a clean device or reinstall the operating system.",
-            "Cut all contact with the scammer. Do not engage with follow-up messages, do not threaten legal action in-message, and do not negotiate. Scammers who detect a victim is aware are a documented risk for retaliation via social engineering or doxxing attempts.",
+            "Once you have saved the messages, cut all contact with the scammer. Do not tell them that you have reported them. They may come back with a new story or pose as a recovery agent.",
           ],
         },
         {
           heading: "Preserve every piece of evidence",
           paragraphs: [
-            "What you preserve in the first 48 hours is what you or a recovery professional will have to work with. Screenshots disappear, chat histories get deleted, wallet addresses get rotated. Copy everything before you do anything else.",
+            "Copy everything before you block anyone or delete anything. Your bank and the police will ask for it, and scam sites and chats can disappear.",
           ],
           list: [
             "Screenshot every conversation with the scammer — full-screen, including timestamps and usernames. Export chat histories from WhatsApp, Telegram, Instagram, or wherever the contact took place.",
@@ -3122,22 +3122,22 @@ const STATIC_PAGES: Record<string, () => RenderResult> = {
         {
           heading: "Reporting to authorities — by jurisdiction",
           paragraphs: [
-            "Report to the police and national fraud agency in your country of residence. Reporting does not guarantee recovery — but it is the only path to official case numbers, which are often required for chargebacks, insurance claims, and any eventual civil action. Many jurisdictions now have dedicated cybercrime or financial-fraud units.",
+            "Report to the police and national fraud agency in your country of residence. Reporting does not guarantee recovery, but your bank may ask for the crime reference number. Do not wait for it before you call your bank.",
           ],
           list: [
             "United States — IC3.gov (FBI Internet Crime Complaint Center), ReportFraud.ftc.gov (Federal Trade Commission), and your state attorney general. For securities-related fraud, tips.sec.gov and cftc.gov/complaint.",
-            "United Kingdom — Action Fraud (actionfraud.police.uk) and the Financial Conduct Authority (fca.org.uk/contact/report-scam-unauthorised-firm).",
+            "United Kingdom — Report Fraud, which replaced Action Fraud (reportfraud.police.uk or 0300 123 2040). In Scotland, call Police Scotland on 101. Also tell the Financial Conduct Authority (fca.org.uk/consumers/report-scam or 0800 111 6768).",
             "European Union — Your national police fraud unit. In Germany, BaFin and your local Polizei. In France, Pharos (internet-signalement.gouv.fr) and AMF. In Italy, CONSOB and Polizia Postale.",
-            "Australia — Scamwatch (scamwatch.gov.au), ReportCyber (cyber.gov.au/report), and ASIC (asic.gov.au/report-a-concern).",
-            "Canada — Canadian Anti-Fraud Centre (antifraudcentre-centreantifraude.ca) and the RCMP.",
+            "Australia — Scamwatch (scamwatch.gov.au), and ReportCyber if money or accounts were stolen (cyber.gov.au/submit-a-report).",
+            "Canada — Your local police first, then the Canadian Anti-Fraud Centre (antifraudcentre-centreantifraude.ca or 1-888-495-8501).",
             "Other jurisdictions — Your national police cybercrime unit and financial regulator. Most countries now have an online reporting portal for financial fraud.",
           ],
         },
         {
           heading: "Recovery scams: avoid at all costs",
           paragraphs: [
-            "Recovery scams target people who have just been scammed. They advertise heavily on the same platforms (social media, YouTube comments, Telegram, forums) and offer to recover your funds — for an upfront fee, or for \"tax\", \"escrow\", or \"blockchain unlock\" payments. They are almost always the same criminal networks behind the original scam, or closely adjacent ones working off the same leaked victim lists.",
-            "There is no legitimate recovery service that requires payment before work begins. There is no \"blockchain unlock fee\", \"wallet freezing fee\", or \"government tax\" that you can pay to release your crypto. There is no hacker who can \"reverse the transaction\" on Bitcoin or Ethereum — the chains do not work that way, and anyone claiming to offer this is lying.",
+            "Recovery scams target people who have just been scammed. They advertise heavily on the same platforms (social media, YouTube comments, Telegram, forums) and offer to recover your funds — for an upfront fee, or for \"tax\", \"escrow\", or \"blockchain unlock\" payments. They often use bought or stolen lists of victims.",
+            "Treat every offer like this as a scam. A real lawyer may charge for their time, but check them with the official bar or law society before you pay. There is no \"blockchain unlock fee\", \"wallet freezing fee\", or \"government tax\" that you can pay to release your crypto. There is no hacker who can \"reverse the transaction\" on Bitcoin or Ethereum — the chains do not work that way, and anyone claiming to offer this is lying.",
           ],
           list: [
             "Red flag — Upfront fees, \"tax\" payments, \"escrow\" deposits, or any payment required before the service produces results.",
@@ -3154,9 +3154,9 @@ const STATIC_PAGES: Record<string, () => RenderResult> = {
             "Genuine routes to possible recovery are slower, unglamorous, and often partial — but they exist.",
           ],
           list: [
-            "Chargeback through your card issuer or bank, if within the eligibility window. This is the highest-probability recovery path for card-funded scams.",
+            "A refund or chargeback through your bank or card issuer. If your bank refuses, make a formal complaint, then use the free official service: the Financial Ombudsman Service (UK), AFCA (Australia) or the CFPB (US).",
             "Exchange account freezing — if the scammer's wallet is linked to a known custodial exchange, law enforcement can sometimes freeze funds before they move. Report early enough and with enough specificity for this to be possible.",
-            "Civil action against the platform operator — only realistic if the operator is identifiable and within a jurisdiction that will enforce a judgment. Requires a lawyer and is typically cost-effective only above six-figure losses.",
+            "Civil action against the platform operator — only realistic if the operator is identifiable and within a jurisdiction that will enforce a judgment. It requires a lawyer. Ask for a written fee estimate first.",
             "Insurance — some crypto platforms, custodial wallets, and payment providers carry policies covering specific fraud scenarios. Check the terms of any platform through which the funds transited.",
             "Class action — for large scams with many victims, class-action suits are sometimes filed. These are typically organised by law firms specialising in financial fraud, not by individual victims.",
           ],
@@ -3173,17 +3173,17 @@ const STATIC_PAGES: Record<string, () => RenderResult> = {
         {
           question: "I just sent crypto to a scam — is there any way to reverse it?",
           answer:
-            "Blockchain transactions cannot be reversed by the protocol itself. However, if the destination wallet is hosted at a custodial exchange (Coinbase, Binance, Kraken, etc.) and you report quickly, law enforcement can sometimes freeze the funds before they are moved off-exchange. Report to the exchange's abuse team, your local police, and your national fraud agency within 24 hours for the best chance.",
+            "Blockchain transactions cannot be reversed by the protocol itself. However, if the destination wallet is hosted at a custodial exchange (Coinbase, Binance, Kraken, etc.) and you report quickly, law enforcement can sometimes freeze the funds before they are moved off-exchange. Report to the exchange, your local police, and your national fraud agency as soon as you can, today if possible. Getting money back is never guaranteed.",
         },
         {
           question: "Someone contacted me offering to recover my lost funds for a fee. Is this legitimate?",
           answer:
-            "Almost certainly no. There is no legitimate recovery service that requires upfront payment, and no legitimate recovery service contacts victims through unsolicited DM, email, or phone call. Recovery scammers specifically target recent scam victims using leaked victim lists. If someone contacts you out of the blue claiming they can recover your funds, treat it as a second scam attempt.",
+            "Almost certainly no. Recovery scammers target people who have already lost money, often using bought or stolen victim lists. Do not pay for recovery services or share bank details. If someone contacts you out of the blue claiming they can recover your funds, treat it as a second scam attempt and report it.",
         },
         {
           question: "The scammer is asking for a \"release fee\" to let me withdraw. Should I pay?",
           answer:
-            "No. There is no legitimate financial mechanism that requires an additional deposit before a withdrawal is processed. \"Tax fees\", \"anti-money-laundering fees\", \"account verification fees\", \"unlocking fees\" — all of these are scam scripts. Every additional payment is another loss. Stop, preserve evidence, and report.",
+            "No. The FBI warns that a demand for taxes or fees to unlock your funds is a trap to take more money, and that paying will not release them. Stop paying, save the evidence, and report.",
         },
         {
           question: "Can I report the scam if I don't know the scammer's real identity?",
@@ -3193,7 +3193,7 @@ const STATIC_PAGES: Record<string, () => RenderResult> = {
         {
           question: "How long do I have to report?",
           answer:
-            "Different deadlines apply for different paths. Card chargebacks typically have a 120-day window from transaction date, sometimes shorter. Bank wire reversals must be attempted within days, often hours. Police and regulator reports have no hard deadline, but evidence availability decreases over time — scam platforms go offline, chat logs get deleted, witnesses move on. File within the first week if at all possible.",
+            "Report today if you can. Your bank may still be able to stop or recall a transfer if you call quickly. Other deadlines depend on your country and how you paid. In the UK, claim a refund for a scam bank transfer within 13 months, and expect around 120 days for a card chargeback. In the US, a written credit card dispute must reach the card issuer within 60 days after the first bill with the charge was sent. You can still report an older scam to the police, but evidence gets harder to find as time passes.",
         },
       ],
     }),
