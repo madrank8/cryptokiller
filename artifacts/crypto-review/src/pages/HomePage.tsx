@@ -575,7 +575,7 @@ export default function HomePage() {
         "@id": "https://cryptokiller.org/#organization",
         name: "CryptoKiller",
         url: "https://cryptokiller.org",
-        logo: "https://cryptokiller.org/favicon.svg",
+        logo: "https://cryptokiller.org/logo.png",
         description: "Crypto scam intelligence platform tracking 22,000+ fraudulent brands through real-time ad surveillance and evidence-based investigation.",
         foundingDate: "2025",
         knowsAbout: [

@@ -155,6 +155,21 @@ TypeScript note: server code (e.g. `artifacts/crypto-review/server/index.ts`) mu
 
 ## 7. Session changelog (newest first — append here every session)
 
+### 2026-12-24
+- Icons: `favicon.ico/.svg`, `apple-touch-icon.png`, `icon-*.png` and `logo.png` were a plain
+  orange square (template leftover); now the red shield from the header. `index.html` links
+  them with `?v=2`: static files are cached for a year at Cloudflare, so after replacing one
+  either raise the version or purge the URL.
+- `/alerts` is a separate Next.js app (repo `madrank8/scam-sentinel`, Vercel, behind a
+  Cloudflare Worker). It copies this site's header and footer: change `SiteHeader.tsx` /
+  `SiteFooter.tsx` and its `web/components/frame.tsx` together.
+- Header: "Scam Alerts" added, SCAM ALERT badge links to `/alerts/en`, phone menu below 1024px.
+- Recovery Guide fact-checked against official sources. **It exists twice**: in
+  `src/pages/RecoveryPage.tsx` and in `server/prerender.ts` ("/recovery"). Change both.
+- Google Analytics asks visitors in the UK and Europe first (shared key `ck-analytics`).
+- Open: the WhatsApp number +1 415 523 8886 is Twilio's shared sandbox, not our own line;
+  `src/lib/blogSchemaMap.ts` still names Action Fraud (now Report Fraud) in one post's FAQ.
+
 ### 2026-07-16
 - Agent discovery: acted on an isitagentready.com audit of cryptokiller.org. Shipped only
   the items backed by real infrastructure; **declined 6 of 8** because implementing them
