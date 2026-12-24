@@ -36,21 +36,59 @@ declare global {
 
 let initialized = false;
 
-// The alert pages (/alerts, a separate app on the same domain) ask visitors in the UK and Europe about visit counting.
-// Someone who said no there is not counted here either.
-function saidNo(): boolean {
+// Visitors in the UK and Europe are asked before Google Analytics loads. The answer is shared with the alert pages
+// (/alerts, a separate app on the same domain, web/public/ga.js there): keep the key and the list of clocks the same.
+const CHOICE_KEY = "ck-analytics";
+
+function choice(): string | null {
   try {
-    return window.localStorage.getItem("ck-analytics") === "no";
+    return window.localStorage.getItem(CHOICE_KEY);
   } catch {
-    return false;
+    return null;
   }
 }
 
-// Production-only: dev previews and local runs must not pollute analytics.
-export function initAnalytics(): void {
-  if (initialized || !import.meta.env.PROD || typeof window === "undefined" || navigator.webdriver || saidNo()) {
+// Unknown clocks count as Europe, so that nobody is counted by mistake.
+function inEurope(): boolean {
+  let zone = "";
+  try {
+    zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+  } catch {
+    // Old browser: ask.
+  }
+  return !zone || /^(Europe\/|UTC|GMT|Etc\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe)|Asia\/(Nicosia|Famagusta)|Arctic\/|Africa\/Ceuta|America\/(Cayenne|Guadeloupe|Martinique)|Indian\/(Reunion|Mayotte))/.test(zone);
+}
+
+/** True when this visitor still has to be asked (production only, like the counting itself). */
+export function mustAsk(): boolean {
+  return import.meta.env.PROD && !navigator.webdriver && !choice() && inEurope();
+}
+
+export function setAnalyticsChoice(allowed: boolean): void {
+  try {
+    window.localStorage.setItem(CHOICE_KEY, allowed ? "yes" : "no");
+  } catch {
+    // Private window: ask again next time.
+  }
+  if (allowed) {
+    if (initialized) return;
+    initAnalytics(true);
+    trackPageview();
     return;
   }
+  // The answer changed to no: forget the visitor and reload without Google.
+  for (const cookie of document.cookie.split(";")) {
+    const name = cookie.split("=")[0].trim();
+    if (!name.startsWith("_ga")) continue;
+    for (const domain of ["", ";domain=.cryptokiller.org", ";domain=cryptokiller.org"]) document.cookie = `${name}=;path=/;max-age=0${domain}`;
+  }
+  if (initialized) window.location.reload();
+}
+
+// Production-only: dev previews and local runs must not pollute analytics.
+export function initAnalytics(justAllowed = false): void {
+  if (initialized || !import.meta.env.PROD || typeof window === "undefined" || navigator.webdriver) return;
+  if (!justAllowed && (choice() === "no" || mustAsk())) return;
   initialized = true;
 
   window.dataLayer = window.dataLayer || [];
