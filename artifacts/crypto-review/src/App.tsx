@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useGlobalJsonLd } from "@/hooks/usePageMeta";
 import { globalSiteSchema } from "@/lib/schemaBuilder";
 import { trackPageview } from "@/lib/analytics";
+import AnalyticsChoice from "@/components/AnalyticsChoice";
 import { registerWebMcpTools } from "@/lib/webmcp";
 
 // Route components are code-split with React.lazy so each route ships its own
@@ -106,6 +107,7 @@ function App() {
           <AnalyticsTracker />
           <Router />
         </WouterRouter>
+        <AnalyticsChoice />
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>

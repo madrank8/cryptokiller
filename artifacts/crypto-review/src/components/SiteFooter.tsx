@@ -1,4 +1,5 @@
 import { Shield, MessageCircle, Mail, MapPin, Clock } from "lucide-react";
+import { openAnalyticsChoice } from "@/components/AnalyticsChoice";
 
 const footerLinks = [
   { label: "Investigations", href: "/investigations" },
@@ -59,6 +60,7 @@ export default function SiteFooter() {
             {footerLinks.map(l => (
               <a key={l.label} href={l.href} className="flex items-center min-h-[24px] hover:text-white transition-colors">{l.label}</a>
             ))}
+            <button type="button" onClick={openAnalyticsChoice} className="flex items-center min-h-[24px] text-left hover:text-white transition-colors">Visit counting</button>
           </div>
         </div>
         <div className="border-t border-slate-800 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">

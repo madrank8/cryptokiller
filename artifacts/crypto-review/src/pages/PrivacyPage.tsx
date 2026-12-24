@@ -64,7 +64,7 @@ export default function PrivacyPage() {
             {
               "@type": "Question",
               name: "Do you use cookies?",
-              acceptedAnswer: { "@type": "Answer", text: "We use a minimal set of technical cookies required for the site to function, plus Google Analytics cookies (such as _ga) used solely to measure aggregate site usage. On our scam alert pages (cryptokiller.org/alerts), visitors in the UK and Europe are asked first, and saying no switches Google Analytics off across the site. We do not use marketing cookies or third-party advertising cookies." },
+              acceptedAnswer: { "@type": "Answer", text: "We use a minimal set of technical cookies required for the site to function, plus Google Analytics cookies (such as _ga) used solely to measure aggregate site usage. Visitors in the UK and Europe are asked first, and saying no keeps Google Analytics off across the site. We do not use marketing cookies or third-party advertising cookies." },
             },
             {
               "@type": "Question",
@@ -173,7 +173,7 @@ export default function PrivacyPage() {
           </p>
           <ul className="list-disc list-inside text-slate-300 space-y-1.5 mb-4 ml-2">
             <li><strong className="text-white">No advertising cookies</strong> — We do not use cookies for advertising or marketing. Beyond essential framework cookies, the only additional cookies are Google Analytics cookies used to measure aggregate site usage.</li>
-            <li><strong className="text-white">Analytics limited to aggregate measurement</strong> — We use Google Analytics 4 to understand overall site usage (pages visited, device type, approximate region). We do not use Facebook Pixel, session-recording tools, or any advertising or retargeting trackers. On our scam alert pages, visitors in the UK and Europe are asked first; saying no there switches Google Analytics off across the site in that browser. You can change your answer with the "Visit counting" button at the bottom of those pages. What you type in the search box of the alert pages is never sent to Google.</li>
+            <li><strong className="text-white">Analytics limited to aggregate measurement</strong> — We use Google Analytics 4 to understand overall site usage (pages visited, device type, approximate region). We do not use Facebook Pixel, session-recording tools, or any advertising or retargeting trackers. Visitors in the UK and Europe are asked first; saying no keeps Google Analytics off across the site in that browser. You can change your answer with the "Visit counting" button at the bottom of every page. What you type in the search box of the alert pages is never sent to Google.</li>
             <li><strong className="text-white">No advertising scripts</strong> — We do not run advertising networks or retargeting scripts.</li>
             <li><strong className="text-white">No user accounts</strong> — CryptoKiller does not have a login or registration system. We do not store usernames, passwords, or account profiles.</li>
             <li><strong className="text-white">No newsletter signups or comment systems</strong> — We do not collect email addresses for marketing purposes.</li>
