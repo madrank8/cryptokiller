@@ -247,7 +247,7 @@ export default function TermsPage() {
 
           <SectionHeading id="third-party">10. Third-Party Links</SectionHeading>
           <p>
-            The Service may contain links to third-party websites, including law enforcement agencies (e.g., FBI IC3, Action Fraud), regulatory bodies (e.g., FCA, SEC, ASIC), and external resources. These links are provided for your convenience and reference only.
+            The Service may contain links to third-party websites, including law enforcement agencies (e.g., FBI IC3, Report Fraud), regulatory bodies (e.g., FCA, SEC, ASIC), and external resources. These links are provided for your convenience and reference only.
           </p>
           <p>
             CryptoKiller does not endorse, control, or assume responsibility for the content, privacy policies, or practices of any third-party websites. You access third-party sites at your own risk and subject to their respective terms and policies.
